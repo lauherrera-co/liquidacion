@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="es">
+ <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liquidación Especial | Laura Herrera</title>
+  <meta
+   name="description"
+   content="Liquidación especial Laura Herrera. Prendas únicas, precios especiales y pedidos por WhatsApp." />
+  <style>
+   :root {
+    --wine: #762b47;
+    --rose: #d89aa9;
+    --cream: #fff8f4;
+    --ink: #2d2227;
+    --muted: #806c72;
+    --gold: #c69a57;
+    --line: #ead8dd;
+   }
+   * {
+    box-sizing: border-box;
+   }
+   html {
+    scroll-behavior: smooth;
+   }
+   body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+   }
+   a {
+    color: inherit;
+    text-decoration: none;
+   }
+   button {
+    font: inherit;
+   }
+   header {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 70px 22px 100px;
+    background:
+     linear-gradient(135deg, rgba(80, 24, 46, 0.94), rgba(125, 43, 71, 0.82)),
+     url("images/portada.jpg") center/cover;
+    color: white;
+    position: relative;
+    overflow: hidden;
+   }
+   .hero {
+    max-width: 850px;
+   }
+   .eyebrow {
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: #f5d9df;
+   }
+   .hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(42px, 8vw, 86px);
+    line-height: 0.98;
+    margin: 20px 0;
+    font-weight: normal;
+   }
+   .hero h1 span {
+    color: #f1c6d0;
+    font-style: italic;
+   }
+   .hero p {
+    font-size: clamp(16px, 2vw, 21px);
+    line-height: 1.6;
+    max-width: 640px;
+    margin: 20px auto;
+    color: #fff3f5;
+   }
+   .pill {
+    display: inline-block;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 50px;
+    padding: 10px 18px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    margin-bottom: 15px;
+   }
+   .cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #f4d6df;
+    color: var(--wine);
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+    margin-top: 12px;
+    transition: 0.2s;
+   }
+   .cta:hover {
+    transform: translateY(-2px);
+    background: white;
+   }
+   .topnote {
+    text-align: center;
+    padding: 28px 18px 10px;
+    color: var(--wine);
+    font-family: Georgia, serif;
+    font-size: 22px;
+   }
+   nav.floating {
+    position: fixed;
+    z-index: 20;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    background: rgba(54, 29, 39, 0.93);
+    backdrop-filter: blur(10px);
+    padding: 9px;
+    border-radius: 40px;
+    box-shadow: 0 8px 30px #32121d30;
+    max-width: calc(100% - 20px);
+    overflow: auto;
+    white-space: nowrap;
+   }
+   nav a {
+    color: white;
+    font-size: 12px;
+    padding: 10px 13px;
+    border-radius: 30px;
+   }
+   nav a:hover {
+    background: #a95875;
+   }
+   main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 22px 18px 90px;
+   }
+   .category {
+    padding: 38px 0 20px;
+    scroll-margin-top: 20px;
+   }
+   .category-head {
+    text-align: center;
+    margin-bottom: 28px;
+   }
+   .category-head .kicker {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+   }
+   .category-head h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: clamp(28px, 5vw, 42px);
+    margin: 8px 0;
+    color: var(--wine);
+   }
+   .category-head p {
+    color: var(--muted);
+    margin: 0;
+   }
+   .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+   }
+   .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(89, 35, 55, 0.045);
+    transition: 0.25s;
+   }
+   .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(89, 35, 55, 0.12);
+   }
+   .photo {
+    aspect-ratio: 2.6/3;
+    background: linear-gradient(135deg, #f3e7e8, #ead4db);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+   }
+   .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+   }
+   .photo .placeholder {
+    padding: 20px;
+    text-align: center;
+    color: #835365;
+    font-size: 13px;
+    line-height: 1.5;
+   }
+   .photo:has(img[src]) .placeholder {
+    display: none;
+   }
+   .badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--wine);
+    color: white;
+    border-radius: 30px;
+    padding: 8px 11px;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+   }
+   .details {
+    padding: 17px 17px 19px;
+   }
+   .details h3 {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    line-height: 1.35;
+    font-weight: normal;
+    margin: 0 0 12px;
+   }
+   .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+   }
+   .old {
+    color: #a99a9f;
+    text-decoration: line-through;
+    font-size: 14px;
+   }
+   .sale {
+    font-weight: bold;
+    color: var(--wine);
+    font-size: 24px;
+   }
+   .saving {
+    font-size: 11px;
+    color: #7d9b69;
+    margin-top: 5px;
+   }
+   .stock {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 12px 0 13px;
+   }
+   .buy {
+    display: block;
+    background: var(--wine);
+    color: #fff;
+    text-align: center;
+    padding: 12px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+   }
+   .buy:hover {
+    background: #9a4765;
+   }
+   .section-intro {
+    max-width: 760px;
+    margin: 0 auto 30px;
+    text-align: center;
+    line-height: 1.6;
+    color: var(--muted);
+   }
+   footer {
+    background: #3c202c;
+    color: #f6e9ed;
+    text-align: center;
+    padding: 45px 18px 90px;
+   }
+   footer h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 30px;
+    margin: 0 0 10px;
+   }
+   footer p {
+    color: #e2cbd2;
+    line-height: 1.6;
+   }
+   footer a {
+    display: inline-block;
+    background: #f3d8e0;
+    color: var(--wine);
+    padding: 13px 24px;
+    border-radius: 30px;
+    font-weight: bold;
+    margin-top: 8px;
+   }
+   @media (max-width: 850px) {
+    .grid {
+     grid-template-columns: repeat(2, minmax(0, 1fr));
+     gap: 14px;
+    }
+    .details {
+     padding: 14px;
+    }
+    .details h3 {
+     font-size: 16px;
+    }
+    .sale {
+     font-size: 21px;
+    }
+   }
+   @media (max-width: 520px) {
+    header {
+     min-height: 80vh;
+     padding: 55px 18px 85px;
+    }
+    .grid {
+     grid-template-columns: repeat(2, minmax(0, 1fr));
+     gap: 10px;
+    }
+    .photo {
+     aspect-ratio: 3/4;
+    }
+    .details {
+     padding: 11px;
+    }
+    .details h3 {
+     font-size: 14px;
+    }
+    .old {
+     font-size: 12px;
+    }
+    .sale {
+     font-size: 19px;
+    }
+    .buy {
+     font-size: 11px;
+     padding: 11px 7px;
+    }
+    .stock {
+     font-size: 10px;
+    }
+    .category {
+     padding-top: 28px;
+    }
+    .topnote {
+     font-size: 18px;
+    }
+    nav.floating a {
+     padding: 9px 11px;
+     font-size: 11px;
+    }
+   }
+  </style>
+ </head>
+ <body>
+  <header id="inicio">
+   <div class="hero">
+    <div class="eyebrow">Laura Herrera · Selección especial</div>
+    <div class="pill">Últimas unidades · Prendas únicas</div>
+    <h1>Liquidación<br /><span>especial</span></h1>
+    <p>
+     Precios increíbles en prendas seleccionadas. Una sola existencia por producto: encuentra tu favorito y pregunta por
+     la disponibilidad de tu talla.
+    </p>
+    <a class="cta" href="#categorias">Ver productos en liquidación ↓</a>
+   </div>
+  </header>
+  <div class="topnote">Una oportunidad para llevarte ese favorito a un precio especial.</div>
+  <main id="categorias">
+   <div class="section-intro">
+    Explora las categorías y descubre los precios de liquidación. Los precios y productos corresponden a unidades
+    individuales. <strong>Disponibilidad de talla por WhatsApp.</strong>
+   </div>
+   <section class="category" id="blusones">
+    <div class="category-head">
+     <div class="kicker">Estilo casual · Oversize</div>
+     <h2>Blusones</h2>
+     <p>Camisas y camisetas extragrandes para un look relajado.</p>
+    </div>
+    <div class="grid" id="grid-blusones"></div>
+   </section>
+   <section class="category" id="lenceria">
+    <div class="category-head">
+     <div class="kicker">Delicadeza y detalles</div>
+     <h2>Lencería en encaje</h2>
+     <p>Conjuntos y prendas delicadas para sentirte especial.</p>
+    </div>
+    <div class="grid" id="grid-lenceria"></div>
+   </section>
+   <section class="category" id="bano">
+    <div class="category-head">
+     <div class="kicker">Hechos con estilo</div>
+     <h2>Vestidos de baño tejidos</h2>
+     <p>Diseños tejidos y piezas seleccionadas para disfrutar el sol.</p>
+    </div>
+    <div class="grid" id="grid-bano"></div>
+   </section>
+   <section class="category" id="satin">
+    <div class="category-head">
+     <div class="kicker">Cuidado y comodidad</div>
+     <h2>Gorros de satín</h2>
+     <p>Una opción suave para proteger tu cabello durante el descanso.</p>
+    </div>
+    <div class="grid" id="grid-satin"></div>
+   </section>
+  </main>
+  <footer id="pedidos">
+   <h2>¿Encontraste tu favorito?</h2>
+   <p>
+    Escríbeme por WhatsApp para confirmar disponibilidad de talla y coordinar tu pedido.<br />Recuerda: son unidades
+    únicas y pueden agotarse.
+   </p>
+   <a
+    href="https://wa.me/573180072696?text=Hola%2C%20Laura.%20Quiero%20consultar%20disponibilidad%20de%20una%20prenda%20en%20liquidaci%C3%B3n."
+    target="_blank"
+    >Hacer mi pedido por WhatsApp</a
+   >
+   <p style="font-size: 12px; margin-top: 30px">Laura Herrera · Liquidación especial</p>
+  </footer>
+  <nav class="floating">
+   <a href="#inicio">Inicio</a><a href="#blusones">Blusones</a><a href="#lenceria">Lencería</a
+   ><a href="#bano">Vestidos de baño</a><a href="#satin">Gorros</a><a href="#pedidos">Pedidos</a>
+  </nav>
+  <script>
+   // Para agregar las fotos: guarda cada imagen en la carpeta "images" junto a este HTML.
+   // El nombre de archivo sugerido es el slug indicado en la propiedad image de cada producto.
+   // Añade oldPrice y salePrice (en pesos colombianos) a cada producto cuando definas los precios.
+      const products = {
+    blusones: [
+     { name: "Camiseta negra Danisha con estilo urbano", image: "Camiseta negra Danisha con estilo urbano.webp", oldPrice: 70000, salePrice:35000 },
+     { name: "Camiseta rosa “Beach, Please” brillosa", image: "Camiseta rosa Beach, Please brillosa.webp", oldPrice: 70000, salePrice:35000 },
+     { name: "Camiseta rosa Danisha en collage", image: "Camiseta rosa Danisha en collage.webp", oldPrice: 70000, salePrice:35000 },
+     { name: "Camiseta rosa Beach, Please", image: "Camiseta rosa Beach Please.webp", oldPrice: 70000, salePrice:35000 },
+     { name: "Blusón rosa Baddie", image: "Catalogo de blusón rosa Baddie.webp", oldPrice: 70000, salePrice:35000 },
+     { name: "Camiseta Baddie gótica", image: "Collage de camiseta Baddie gótica.webp", oldPrice: 70000, salePrice:35000 },
+     { name: "Camiseta Hakuna Matata", image: "Collage de camiseta Hakuna Matata.webp", oldPrice: 70000, salePrice:35000 }
+    ],
+    lenceria: [
+     { name: "Conjunto de lencería burdeos y marfil", image: "Collage de lencería burdeos y marfil.webp", oldPrice: 60000, salePrice:30000, position:'20%' },
+     { name: "Lencería de encaje color óxido", image: "Collage de lencería de encaje color óxido.webp", oldPrice: 75000, salePrice:40000, position:'0% center', scale:1.2 },
+     { name: "Lencería de encaje lavanda", image: "Collage de lencería de encaje lavanda.webp", oldPrice: 60000, salePrice:30000, position:'0%', scale:1.2 },
+     { name: "Lencería de encaje moteado", image: "Collage de lencería de encaje moteado.webp", oldPrice: 60000, salePrice:30000, position:'20%', scale:1.2, origin: 'left bottom' },
+     { name: "Lencería en menta y encaje", image: "Collage de lencería en menta y encaje.webp", oldPrice: 60000, salePrice:30000, position:'left' },
+     { name: "Lencería lavanda en encaje floral", image: "Collage de lencería lavanda en encaje floral.webp", oldPrice: 60000, salePrice:30000, position:'left' },
+     { name: "Lencería morada con encaje detallado", image: "Collage de lencería morada con encaje detallado.webp", oldPrice: 8000, salePrice:45000, position:'left' },
+     { name: "Lencería moteada elegante", image: "Collage de lencería moteada elegante.webp", oldPrice: 60000, salePrice:30000, position:'left' },
+     { name: "Lencería negra de encaje", image: "Collage de lencería negra de encaje.webp", oldPrice: 60000, salePrice:30000, position:'left' },
+     { name: "Lencería negra sobre satén crema", image: "Collage de lencería negra sobre satén crema.webp", oldPrice: 60000, salePrice:30000, position:'left' },
+     { name: "Lencería rosa de encaje", image: "Collage de lencería rosa de encajee.webp", oldPrice: 75000, salePrice:40000, position:'left' },
+     { name: "Lencería rosa elegante", image: "Collage de lencería rosa de encaje.webp", oldPrice: 75000, salePrice:40000, position:'left' },
+     { name: "Lencería rosa de encaje delicado", image: "Collage de lencería rosa elegante.webp", oldPrice: 75000, salePrice:40000, position:'left' },
+     { name: "Conjunto de encaje animal print", image: "conjunto de encaje animal print.webp", oldPrice: 60000, salePrice:30000, position:'left' },
+     { name: "Lencería turquesa de encaje", image: "Collage de lencería turquesa de encaje.webp", oldPrice: 60000, salePrice:30000, position:'left' },
+     { name: "Lencería de encaje malva", image: "Maniquí con lencería de encaje malva.webp", oldPrice: 60000, salePrice:30000, position:'left' },
+     { name: "Lencería de lunares burdeos y crema", image: "Lencería de lunares burdeos y crema.webp", oldPrice: 60000, salePrice:30000, position:'left' },
+     { name: "Set de lencería naranja en encaje", image: "Set de lencería naranja en encaje.webp", oldPrice: 75000, salePrice:40000, position:'left' },
+     { name: "Bikini estampado", image: "bikini estampado.webp", oldPrice: 60000, salePrice:30000, position:'left' }
+    ],
+    bano: [
+     { name: "Bikini coral tejido a mano", image: "Bikini Coral Tejido a Mano.webp", oldPrice:270000, salePrice:170000, position:'40% center'},
+     { name: "Bikini tejido artesanal en lavanda", image: "Bikini tejido artesanal en lavanda.webp", oldPrice: 300000, salePrice:150000, position:'40% center' }
+    ],
+    satin: [{ name: "Gorros de satín · Belleza y protección", image: "Gorros de Satín_ Belleza y Protección.webp", oldPrice: 50000, salePrice:25000 }]
+   };
+   const whatsapp = "573180072696";
+   const fmt = (n) => n.toLocaleString("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 });
+   function card(p) {
+    const hasPrice = Number.isFinite(p.oldPrice) && Number.isFinite(p.salePrice) && p.oldPrice > 0 && p.salePrice > 0;
+    const old = p.oldPrice || 0,
+     sale = p.salePrice || 0;
+    const savings = hasPrice ? Math.max(0, Math.round(((old - sale) / old) * 100)) : 0;
+    const message = `Hola, Laura. Me interesa ${p.name}. ¿Me puedes confirmar disponibilidad en talla M?`;
+    return `<article class="card"><div class="photo"><img src="images/${p.image}" alt="${p.name}" loading="lazy" style="object-fit:${p.fit || "cover"};object-position:${p.position || "center center"};transform:scale(${p.scale || 1}); transform-origin:${p.origin || 'center center'};
+    " onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="placeholder" style="display:none">Añade la fotografía<br><small>images/${p.image}</small></div><span class="badge">Liquidación</span></div><div class="details"><h3>${p.name}</h3><div class="price-row">${hasPrice ? `<span class="old">${fmt(old)}</span><span class="sale">${fmt(sale)}</span>` : `<span class="old">Precio normal</span><span class="sale">Liquidación</span>`}</div><div class="saving">${hasPrice ? `Ahorras ${savings}%` : "Edita los precios en el código antes de publicar"}</div><div class="stock">Única unidad · Consulta disponibilidad de talla</div><a class="buy" href="https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}" target="_blank">Consultar por WhatsApp</a></div></article>`;
+   }
+   for (const [cat, list] of Object.entries(products)) {
+    document.getElementById("grid-" + cat).innerHTML = list.map(card).join("");
+   }
+  </script>
+ </body>
+</html>
